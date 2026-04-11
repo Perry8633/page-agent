@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>模拟搜索页面</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .search-box { margin: 20px 0; }
+    input[type="text"] { padding: 10px; width: 300px; }
+    button { padding: 10px 20px; }
+    .results { margin-top: 20px; }
+    .result-item { padding: 10px; border: 1px solid #ddd; margin: 5px 0; cursor: pointer; }
+    .result-item:hover { background: #f5f5f5; }
+  </style>
+</head>
+<body>
+  <h1>模拟搜索页面</h1>
+
+  <div class="search-box">
+    <input type="text" id="search-input" placeholder="输入搜索词...">
+    <button id="search-btn">搜索</button>
+  </div>
+
+  <div class="results" id="results"></div>
+
+  <script>
+    const searchBtn = document.getElementById('search-btn');
+    const searchInput = document.getElementById('search-input');
+    const resultsDiv = document.getElementById('results');
+
+    searchBtn.addEventListener('click', () => {
+      const query = searchInput.value;
+      resultsDiv.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const item = document.createElement('div');
+        item.className = 'result-item';
+        item.textContent = `搜索结果 ${i}: ${query} - 示例链接 ${i}`;
+        item.onclick = () => alert(`点击了结果 ${i}`);
+        resultsDiv.appendChild(item);
+      }
+    });
+
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        searchBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

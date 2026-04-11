@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>百度一下，你就知道</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; }
+    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+    .logo { font-size: 48px; color: #2932e1; margin: 50px 0 30px; cursor: pointer; }
+    .search-wrapper { display: flex; margin: 20px 0; }
+    .search-input { flex: 1; padding: 12px; font-size: 16px; border: 2px solid #2932e1; outline: none; }
+    .search-btn { padding: 12px 30px; background: #2932e1; color: white; border: none; cursor: pointer; font-size: 16px; }
+    .search-btn:hover { background: #1a1fb8; }
+    .results { text-align: left; }
+    .result-item { padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; }
+    .result-item:hover { background: #f5f5f5; }
+    .result-title { color: #2932e1; font-size: 18px; margin-bottom: 5px; }
+    .result-url { color: #666; font-size: 14px; }
+    .result-desc { color: #333; font-size: 14px; margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">百度一下</div>
+    <div class="search-wrapper">
+      <input type="text" id="search-input" class="search-input" placeholder="输入搜索内容...">
+      <button id="search-btn" class="search-btn">百度一下</button>
+    </div>
+    <div class="results" id="results"></div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('search-input');
+    const searchBtn = document.getElementById('search-btn');
+    const results = document.getElementById('results');
+
+    const mockResults = [
+      { title: '人工智能 - 维基百科', url: 'https://baike.baidu.com/item/人工智能', desc: '人工智能（Artificial Intelligence），英文缩写为AI...' },
+      { title: '人工智能的最新资讯', url: 'https://www.baidu.com/s?wd=人工智能+新闻', desc: '获取人工智能相关的最新新闻和资讯...' },
+      { title: '人工智能技术在各行业的应用', url: 'https://www.example.com/ai-applications', desc: '探索AI如何改变医疗、金融、制造等行业...' },
+      { title: '深度学习与机器学习的区别', url: 'https://www.example.com/dl-vs-ml', desc: '深入了解深度学习、机器学习和AI的关系...' },
+      { title: '人工智能入门教程', url: 'https://www.example.com/ai-tutorial', desc: '从零开始学习人工智能的完整指南...' },
+      { title: 'AI 人工智能 - 知乎', url: 'https://www.zhihu.com/search?type=content&q=人工智能', desc: '知乎上关于人工智能的讨论和分享...' },
+      { title: '人工智能开放平台', url: 'https://ai.baidu.com/', desc: '百度AI开放平台，提供语音、图像、NLP等AI能力...' },
+      { title: '人工智能实验箱', url: 'https://www.example.com/ai-lab', desc: '在线AI实验环境，边学边练...' },
+      { title: '人工智能岗位就业前景', url: 'https://www.example.com/ai-jobs', desc: 'AI行业薪资水平和职业发展路径...' },
+      { title: '人工智能伦理与治理', url: 'https://www.example.com/ai-ethics', desc: '探讨AI发展中的伦理和治理问题...' },
+    ];
+
+    function renderResults(query) {
+      results.innerHTML = '';
+      mockResults.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'result-item';
+        div.innerHTML = `
+          <div class="result-title">${index + 1}. ${item.title}</div>
+          <div class="result-url">${item.url}</div>
+          <div class="result-desc">${item.desc}</div>
+        `;
+        div.onclick = () => console.log(`Clicked result ${index + 1}: ${item.title}`);
+        results.appendChild(div);
+      });
+    }
+
+    searchBtn.addEventListener('click', () => {
+      const query = searchInput.value.trim();
+      if (query) {
+        renderResults(query);
+      }
+    });
+
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        searchBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

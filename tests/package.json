@@ -1,0 +1,16 @@
+{
+  "name": "@page-agent/tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export:baidu": "tsx scripts/export-recordings.ts baidu-search",
+    "export:taobao": "tsx scripts/export-recordings.ts taobao-search"
+  },
+  "dependencies": {
+    "@page-agent/recorder": "1.7.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "tsx": "^4.0.0"
+  }
+}

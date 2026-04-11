@@ -1,0 +1,34 @@
+{
+    "name": "@page-agent/recorder",
+    "private": false,
+    "version": "1.7.1",
+    "type": "module",
+    "main": "./recorder.ts",
+    "types": "./index.ts",
+    "exports": {
+        ".": {
+            "types": "./index.ts",
+            "import": "./recorder.ts",
+            "default": "./recorder.ts"
+        },
+        "./exporter": {
+            "types": "./exporter.ts",
+            "import": "./exporter.ts"
+        },
+        "./replay": {
+            "types": "./replay.ts",
+            "import": "./replay.ts"
+        }
+    },
+    "description": "Recording, export and replay for Page Agent",
+    "keywords": [
+        "page-agent",
+        "recorder",
+        "replay"
+    ],
+    "author": "Simon<gaomeng1900>",
+    "license": "MIT",
+    "dependencies": {
+        "zod": "^4.3.6"
+    }
+}

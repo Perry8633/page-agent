@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>淘！你喜欢</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f5f5f5; }
+    .header { background: #ff5000; padding: 10px 20px; }
+    .header-content { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 20px; }
+    .logo { color: white; font-size: 28px; font-weight: bold; }
+    .search-wrapper { flex: 1; display: flex; }
+    .search-input { flex: 1; padding: 10px; font-size: 16px; border: none; outline: none; }
+    .search-btn { padding: 10px 25px; background: #ff5000; color: white; border: 2px solid #ff5000; cursor: pointer; font-size: 16px; }
+    .products { max-width: 900px; margin: 20px auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; padding: 0 20px; }
+    .product-card { background: white; padding: 10px; border-radius: 5px; cursor: pointer; transition: transform 0.2s; }
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    .product-img { width: 100%; aspect-ratio: 1; background: #eee; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #ccc; }
+    .product-title { font-size: 14px; color: #333; margin-bottom: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .product-price { color: #ff5000; font-size: 18px; font-weight: bold; }
+    .product-sales { color: #999; font-size: 12px; margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-content">
+      <div class="logo">淘宝</div>
+      <div class="search-wrapper">
+        <input type="text" id="search-input" class="search-input" placeholder="搜索商品...">
+        <button id="search-btn" class="search-btn">搜索</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="products" id="products">
+    <div style="grid-column: 1/-1; text-align: center; padding: 50px; color: #999;">
+      输入搜索词开始搜索商品
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById('search-input');
+    const searchBtn = document.getElementById('search-btn');
+    const products = document.getElementById('products');
+
+    const mockProducts = [
+      { id: 1, title: 'iPhone 15 Pro Max 苹果手机256G', price: 8999, sales: 2.4 },
+      { id: 2, title: '华为 Mate 60 Pro 5G手机', price: 6999, sales: 1.8 },
+      { id: 3, title: '小米14 Ultra 影像旗舰手机', price: 5999, sales: 1.2 },
+      { id: 4, title: 'OPPO Find X7 Ultra 拍照手机', price: 5499, sales: 0.9 },
+      { id: 5, title: 'vivo X100 Pro 专业摄影手机', price: 4999, sales: 0.7 },
+      { id: 6, title: '三星 Galaxy S24 Ultra AI手机', price: 9699, sales: 0.5 },
+      { id: 7, title: '荣耀 Magic6 Pro 旗舰手机', price: 5699, sales: 0.6 },
+      { id: 8, title: '一加 12 哈苏影像手机', price: 4299, sales: 0.4 },
+      { id: 9, title: '真我 GT5 Pro 性能旗舰', price: 3399, sales: 0.3 },
+      { id: 10, title: 'iQOO 12 Pro 电竞手机', price: 4999, sales: 0.5 },
+    ];
+
+    function renderProducts(query) {
+      products.innerHTML = '';
+      mockProducts.forEach((product) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-img">商品图</div>
+          <div class="product-title">${product.title}</div>
+          <div class="product-price">¥${product.price}</div>
+          <div class="product-sales">销量 ${product.sales}万</div>
+        `;
+        card.onclick = () => console.log(`Clicked product: ${product.title} - ¥${product.price}`);
+        products.appendChild(card);
+      });
+    }
+
+    searchBtn.addEventListener('click', () => {
+      const query = searchInput.value.trim();
+      if (query) {
+        renderProducts(query);
+      }
+    });
+
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        searchBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
